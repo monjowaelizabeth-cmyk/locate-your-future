@@ -1,0 +1,18 @@
+PROMPT - CLAUDE
+
+Prompt 1 
+
+Build me the landing page of a software that provides students with the exact location of major universities in Africa. Create a menu bar and let each of the items have clickable dropdowns. Add a footer to the landing page. create a logo with LYFwEE in it. Indicate the different programs offered by each university as well as the departments. let the location of each university be presice and let this be on a seperate panel. Use HTML/CSS/JavaScript. Use canva if necessary or the ui/ux layout. Add some colour to the page.
+
+Promt 2
+
+Build me the landing page of a software that provides students with the exact location of major universities in Africa. Create a menu bar and let each of the items have clickable dropdowns. Add a footer to the landing page. create a logo with LYFwEE in it. There should be a title Locate Your Future with Elizabeth and Eugene. Use your discretion to decide where it should be located on the ui/ux layout. Let it be bold.  Indicate the different programs offered by each university as well as the departments. let the location of each university be presice and let this be on a seperate panel. Use HTML/CSS/JavaScript. Use canva if necessary or the ui/ux layout. Add some colour to the page.
+
+
+Additional Prompt Prompt 3
+
+use the site from the first prompt and add a title Locate Your Future with Elizabeth and Eugene. Make it bold. The rest of the site should be unchanged. Add the University of Buea and the Catholic University Institute of Buea to the list of universities. Take the content from each dropdown in the elements of the navbar and create a seperate page for each element. Remove the dropdown from the navbar.
+
+Prompt 4
+
+Exclude the title of the most recent site, take the placement and the design of the title from the second prompt and use that for the next site. Keep the colour and everything else of the most recent site.

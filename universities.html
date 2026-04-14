@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universities – LYFwEE</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--green:#00A86B;--green-light:#00d48a;--green-dark:#007a4d;--amber:#F4A62A;--navy:#0D1F2D;--cream:#FAF6EF;--white:#fff;--gray:#8a9bb0;--panel-bg:#f0f7f4;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--navy);}
+nav{position:sticky;top:0;z-index:1000;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:70px;box-shadow:0 4px 24px rgba(0,0,0,0.18);}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--green),var(--amber));border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:#fff;position:relative;overflow:hidden;}
+.logo-icon::before{content:'';position:absolute;inset:0;background:linear-gradient(45deg,transparent 40%,rgba(255,255,255,0.15) 100%);}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:#fff;letter-spacing:-0.5px;}
+.logo-text span{color:var(--amber);}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
+.nav-links a{display:flex;align-items:center;padding:10px 16px;color:rgba(255,255,255,0.85);font-size:14px;font-weight:500;text-decoration:none;border-radius:8px;transition:all .2s;}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(255,255,255,0.08);}
+.nav-links a.active{color:var(--amber);}
+.nav-cta{margin-left:8px;padding:10px 22px !important;background:var(--green) !important;color:#fff !important;border-radius:10px !important;font-weight:600 !important;}
+.nav-cta:hover{background:var(--green-light) !important;}
+/* page header */
+.page-hero{background:var(--navy);padding:72px 48px 60px;position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(0,168,107,0.15) 0%,transparent 70%);}
+.page-hero-content{position:relative;z-index:1;max-width:700px;}
+.page-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green-light);background:rgba(0,168,107,0.15);border:1px solid rgba(0,168,107,0.3);padding:5px 14px;border-radius:40px;margin-bottom:16px;}
+.page-hero h1{font-family:'Syne',sans-serif;font-size:clamp(32px,5vw,60px);font-weight:800;color:#fff;line-height:1.08;letter-spacing:-1.5px;margin-bottom:16px;}
+.page-hero h1 span{color:var(--amber);}
+.page-hero p{font-size:17px;color:rgba(255,255,255,0.6);line-height:1.65;max-width:520px;}
+/* regions */
+.section{padding:80px 48px;}
+.region-block{margin-bottom:64px;}
+.region-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--navy);margin-bottom:6px;padding-bottom:12px;border-bottom:3px solid var(--green);display:inline-flex;align-items:center;gap:10px;}
+.region-sub{font-size:14px;color:var(--gray);margin-bottom:28px;margin-top:8px;}
+.uni-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+.uni-card{background:var(--white);border-radius:16px;padding:24px;border:1px solid rgba(0,168,107,0.1);transition:box-shadow .3s,transform .3s;text-decoration:none;color:var(--navy);display:block;}
+.uni-card:hover{box-shadow:0 12px 40px rgba(0,168,107,0.14);transform:translateY(-4px);}
+.uni-card-flag{font-size:28px;margin-bottom:12px;display:block;}
+.uni-card-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--navy);margin-bottom:4px;}
+.uni-card-country{font-size:13px;color:var(--gray);margin-bottom:12px;}
+.uni-card-detail{font-size:12px;color:var(--gray);display:flex;flex-direction:column;gap:4px;}
+.uni-card-detail span{display:flex;align-items:center;gap:6px;}
+.uni-card-detail span::before{content:'📍';font-size:11px;}
+.badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600;background:rgba(0,168,107,0.1);color:var(--green-dark);margin-top:10px;}
+/* footer */
+footer{background:#08151f;padding:48px 48px 28px;color:rgba(255,255,255,.5);}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;font-size:13px;flex-wrap:wrap;gap:12px;border-top:1px solid rgba(255,255,255,.07);padding-top:24px;}
+.footer-bottom a{color:var(--green-light);text-decoration:none;}
+.footer-links{display:flex;gap:32px;margin-bottom:32px;flex-wrap:wrap;}
+.footer-links a{font-size:14px;color:rgba(255,255,255,.45);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--green-light);}
+@media(max-width:900px){nav{padding:0 20px;}.section{padding:60px 20px;}.page-hero{padding:52px 20px 44px;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo"><div class="logo-icon">LYFwEE</div><span class="logo-text">LYF<span>w</span>EE</span></a>
+  <ul class="nav-links">
+    <li><a href="universities.html" class="active">Universities</a></li>
+    <li><a href="programs.html">Programs</a></li>
+    <li><a href="explore.html">Explore</a></li>
+    <li><a href="resources.html">Resources</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="index.html#universities" class="nav-cta">Explore Map →</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="page-tag">University Directory</div>
+    <h1>African Universities <span>by Region</span></h1>
+    <p>Browse all universities listed on LYFwEE, grouped by region. Click any card to jump to the full detail — including precise GPS location, programs, and departments.</p>
+  </div>
+</div>
+
+<div class="section">
+
+  <!-- WEST AFRICA -->
+  <div class="region-block">
+    <div class="region-title">🌍 West Africa</div>
+    <div class="region-sub">Nigeria · Ghana · Senegal · Benin</div>
+    <div class="uni-cards">
+      <a class="uni-card" href="index.html#universities" onclick="sessionStorage.setItem('openUni','uol')">
+        <span class="uni-card-flag">🇳🇬</span>
+        <div class="uni-card-name">University of Lagos</div>
+        <div class="uni-card-country">Lagos, Nigeria</div>
+        <div class="uni-card-detail"><span>University Road, Akoka, Yaba, Lagos</span></div>
+        <span class="badge">Founded 1962 · ~50,000 students</span>
+      </a>
+      <a class="uni-card" href="index.html#universities" onclick="sessionStorage.setItem('openUni','ug')">
+        <span class="uni-card-flag">🇬🇭</span>
+        <div class="uni-card-name">University of Ghana</div>
+        <div class="uni-card-country">Legon, Accra, Ghana</div>
+        <div class="uni-card-detail"><span>University of Ghana, Legon, Accra</span></div>
+        <span class="badge">Founded 1948 · ~38,000 students</span>
+      </a>
+      <a class="uni-card" href="index.html#universities" onclick="sessionStorage.setItem('openUni','ucad')">
+        <span class="uni-card-flag">🇸🇳</span>
+        <div class="uni-card-name">Univ. Cheikh Anta Diop</div>
+        <div class="uni-card-country">Dakar, Senegal</div>
+        <div class="uni-card-detail"><span>Université Cheikh Anta Diop, Dakar</span></div>
+        <span class="badge">Founded 1957 · ~85,000 students</span>
+      </a>
+      <a class="uni-card" href="index.html#universities" onclick="sessionStorage.setItem('openUni','uac')">
+        <span class="uni-card-flag">🇧🇯</span>
+        <div class="uni-card-name">Univ. of Abomey-Calavi</div>
+        <div class="uni-card-country">Abomey-Calavi, Benin</div>
+        <div class="uni-card-detail"><span>01 BP 526, Abomey-Calavi, Bénin</span></div>
+        <span class="badge">Founded 1970 · ~40,000 students</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- EAST & SOUTH AFRICA -->
+  <div class="region-block">
+    <div class="region-title">🌍 East &amp; Southern Africa</div>
+    <div class="region-sub">Kenya · Uganda · Ethiopia · South Africa</div>
+    <div class="uni-cards">
+      <a class="uni-card" href="index.html#universities" onclick="sessionStorage.setItem('openUni','uon')">
+        <span class="uni-card-flag">🇰🇪</span>
+        <div class="uni-card-name">University of Nairobi</div>
+        <div class="uni-card-country">Nairobi, Kenya</div>
+        <div class="uni-card-detail"><span>University Way, Nairobi</span></div>
+        <span class="badge">Founded 1956 · ~65,000 students</span>
+      </a>
+      <a class="uni-card" href="index.html#universities" onclick="sessionStorage.setItem('openUni','uct')">
+        <span class="uni-card-flag">🇿🇦</span>
+        <div class="uni-card-name">University of Cape Town</div>
+        <div class="uni-card-country">Cape Town, South Africa</div>
+        <div class="uni-card-detail"><span>Rondebosch, Cape Town, 7701</span></div>
+        <span class="badge">Founded 1829 · ~28,000 students</span>
+      </a>
+      <a class="uni-card" href="index.html#universities" onclick="sessionStorage.setItem('openUni','mak')">
+        <span class="uni-card-flag">🇺🇬</span>
+        <div class="uni-card-name">Makerere University</div>
+        <div class="uni-card-country">Kampala, Uganda</div>
+        <div class="uni-card-detail"><span>Makerere Hill Rd, Kampala</span></div>
+        <span class="badge">Founded 1922 · ~35,000 students</span>
+      </a>
+      <a class="uni-card" href="index.html#universities" onclick="sessionStorage.setItem('openUni','aau')">
+        <span class="uni-card-flag">🇪🇹</span>
+        <div class="uni-card-name">Addis Ababa University</div>
+        <div class="uni-card-country">Addis Ababa, Ethiopia</div>
+        <div class="uni-card-detail"><span>Sidist Kilo Campus, Addis Ababa</span></div>
+        <span class="badge">Founded 1950 · ~50,000 students</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- NORTH AFRICA -->
+  <div class="region-block">
+    <div class="region-title">🌍 North Africa</div>
+    <div class="region-sub">Egypt</div>
+    <div class="uni-cards">
+      <a class="uni-card" href="index.html#universities" onclick="sessionStorage.setItem('openUni','cairo')">
+        <span class="uni-card-flag">🇪🇬</span>
+        <div class="uni-card-name">Cairo University</div>
+        <div class="uni-card-country">Giza, Egypt</div>
+        <div class="uni-card-detail"><span>Ahmed Lotfy El Sayed St., Giza</span></div>
+        <span class="badge">Founded 1908 · ~155,000 students</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- CENTRAL AFRICA -->
+  <div class="region-block">
+    <div class="region-title">🌍 Central Africa</div>
+    <div class="region-sub">Cameroon</div>
+    <div class="uni-cards">
+      <a class="uni-card" href="index.html#universities" onclick="sessionStorage.setItem('openUni','ub')">
+        <span class="uni-card-flag">🇨🇲</span>
+        <div class="uni-card-name">University of Buea</div>
+        <div class="uni-card-country">Buea, South West Region, Cameroon</div>
+        <div class="uni-card-detail"><span>P.O. Box 63, Buea, Cameroon</span></div>
+        <span class="badge">Founded 1993 · ~25,000 students</span>
+      </a>
+      <a class="uni-card" href="index.html#universities" onclick="sessionStorage.setItem('openUni','cuib')">
+        <span class="uni-card-flag">🇨🇲</span>
+        <div class="uni-card-name">Catholic Univ. Institute of Buea</div>
+        <div class="uni-card-country">Buea, South West Region, Cameroon</div>
+        <div class="uni-card-detail"><span>P.O. Box 563, Buea, Cameroon</span></div>
+        <span class="badge">Founded 2007 · ~5,000 students</span>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a><a href="universities.html">Universities</a>
+    <a href="programs.html">Programs</a><a href="explore.html">Explore</a>
+    <a href="resources.html">Resources</a><a href="about.html">About</a>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 LYFwEE. All rights reserved. Built with ❤️ for African students.</span>
+    <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+  </div>
+</footer>
+</body>
+</html>

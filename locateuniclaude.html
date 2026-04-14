@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LYFwEE – Find African Universities</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00A86B;
+    --green-light: #00d48a;
+    --green-dark: #007a4d;
+    --amber: #F4A62A;
+    --red: #E84040;
+    --navy: #0D1F2D;
+    --cream: #FAF6EF;
+    --white: #ffffff;
+    --gray: #8a9bb0;
+    --card-bg: #ffffff;
+    --panel-bg: #f0f7f4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--navy); overflow-x: hidden; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: sticky; top: 0; z-index: 1000;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 70px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--green), var(--amber));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 13px;
+    color: #fff; letter-spacing: -0.5px; position: relative; overflow: hidden;
+  }
+  .logo-icon::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.15) 100%);
+  }
+  .logo-text { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22px; color: #fff; letter-spacing: -0.5px; }
+  .logo-text span { color: var(--amber); }
+
+  .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+  .nav-item { position: relative; }
+  .nav-item > a {
+    display: flex; align-items: center; gap: 6px;
+    padding: 10px 16px;
+    color: rgba(255,255,255,0.85);
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+    text-decoration: none; border-radius: 8px; transition: all 0.2s; white-space: nowrap;
+  }
+  .nav-item > a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+  .nav-item > a.active { color: var(--amber); }
+
+  .nav-cta {
+    margin-left: 8px; padding: 10px 22px !important;
+    background: var(--green) !important; color: #fff !important;
+    border-radius: 10px !important; font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--green-light) !important; }
+
+  /* ── HERO TITLE (from prompt 2 design) ── */
+  .hero-eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px; font-weight: 700;
+    color: var(--amber);
+    text-transform: uppercase; letter-spacing: 3px;
+    margin-bottom: 22px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px; height: 2px;
+    background: var(--amber);
+    flex-shrink: 0;
+  }
+
+  .hero-main-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(38px, 5vw, 66px);
+    line-height: 1.04;
+    letter-spacing: -1.5px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .hero-main-title .line-accent {
+    color: var(--green-light);
+    font-style: italic;
+  }
+  .hero-main-title .line-highlight {
+    -webkit-text-stroke: 2px var(--amber);
+    color: transparent;
+  }
+
+  /* ★ "with Elizabeth and Eugene" arrow band */
+  .hero-subtitle-band {
+    display: inline-flex; align-items: center;
+    background: var(--green-dark);
+    margin: 18px 0 28px;
+    padding: 10px 20px;
+    border-radius: 4px;
+    align-self: flex-start;
+    position: relative;
+  }
+  .hero-subtitle-band::after {
+    content: '';
+    position: absolute; right: -12px; top: 0;
+    border-left: 12px solid var(--green-dark);
+    border-top: 22px solid transparent;
+    border-bottom: 22px solid transparent;
+  }
+  .hero-subtitle-band span {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(16px, 2vw, 24px);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .hero-subtitle-band em { font-style: italic; color: var(--amber); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; min-height: 88vh;
+    display: flex; align-items: center;
+    background: var(--navy); overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 70% 50%, rgba(0,168,107,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(244,166,42,0.10) 0%, transparent 60%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.5) 39px, rgba(255,255,255,0.5) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.5) 39px, rgba(255,255,255,0.5) 40px);
+  }
+  .africa-outline {
+    position: absolute; right: -60px; top: 50%;
+    transform: translateY(-50%);
+    width: 560px; height: 560px; opacity: 0.08;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 700px; padding: 80px 48px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,168,107,0.15); border: 1px solid rgba(0,168,107,0.3);
+    padding: 6px 14px; border-radius: 40px;
+    font-size: 12px; font-weight: 500; color: var(--green-light);
+    margin-bottom: 24px; letter-spacing: 0.5px;
+  }
+  .hero-badge .pulse {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green-light); animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif; font-size: clamp(42px, 6vw, 72px);
+    font-weight: 800; color: #fff; line-height: 1.05;
+    margin-bottom: 24px; letter-spacing: -1.5px;
+  }
+  .hero h1 em { color: var(--green-light); font-style: normal; }
+  .hero h1 span { color: var(--amber); }
+  .hero p {
+    font-size: 18px; line-height: 1.65; color: rgba(255,255,255,0.65);
+    max-width: 520px; margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 32px; background: var(--green); color: #fff;
+    font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700;
+    border-radius: 12px; text-decoration: none; transition: all 0.25s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--green-light); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,168,107,0.4); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 32px; background: transparent; color: #fff;
+    font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600;
+    border-radius: 12px; text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2); transition: all 0.25s; cursor: pointer;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 60px;
+    padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--amber); line-height: 1; }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.45); margin-top: 4px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 96px 48px; }
+  .section-tag {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--green);
+    background: rgba(0,168,107,0.1); padding: 5px 14px; border-radius: 40px; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: clamp(28px, 4vw, 46px);
+    font-weight: 800; line-height: 1.1; letter-spacing: -1px;
+    color: var(--navy); margin-bottom: 16px;
+  }
+  .section-sub { font-size: 17px; color: var(--gray); line-height: 1.6; max-width: 560px; margin-bottom: 56px; }
+
+  /* ── UNIVERSITIES ── */
+  #universities { background: var(--cream); padding-top: 80px; }
+  .uni-layout {
+    display: grid; grid-template-columns: 340px 1fr; gap: 0;
+    border-radius: 20px; overflow: hidden;
+    box-shadow: 0 24px 80px rgba(13,31,45,0.12);
+    border: 1px solid rgba(0,168,107,0.1); min-height: 640px;
+  }
+  .uni-list { background: var(--navy); overflow-y: auto; max-height: 640px; }
+  .uni-list-header {
+    padding: 22px 24px; background: rgba(0,0,0,0.2);
+    font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+    color: var(--amber); text-transform: uppercase; letter-spacing: 1.5px;
+    position: sticky; top: 0; z-index: 1;
+  }
+  .uni-item {
+    padding: 16px 24px; cursor: pointer;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: background 0.2s; display: flex; flex-direction: column; gap: 4px;
+  }
+  .uni-item:hover { background: rgba(0,168,107,0.15); }
+  .uni-item.active { background: var(--green); }
+  .uni-item-name { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: #fff; line-height: 1.3; }
+  .uni-item-country { font-size: 12px; color: rgba(255,255,255,0.5); display: flex; align-items: center; gap: 6px; }
+  .uni-item.active .uni-item-country { color: rgba(255,255,255,0.8); }
+  .flag { font-size: 14px; }
+  .uni-detail { background: var(--white); overflow-y: auto; max-height: 640px; }
+  .uni-detail-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3a52 100%);
+    padding: 36px 40px; position: relative; overflow: hidden;
+  }
+  .uni-detail-header::after {
+    content: ''; position: absolute; right: -30px; top: -30px;
+    width: 160px; height: 160px; border-radius: 50%;
+    border: 30px solid rgba(0,168,107,0.15);
+  }
+  .uni-detail-header h2 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px; position: relative; z-index: 1; }
+  .uni-detail-header .location-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,168,107,0.2); border: 1px solid rgba(0,168,107,0.3);
+    padding: 6px 14px; border-radius: 40px; font-size: 13px; color: var(--green-light);
+    position: relative; z-index: 1; margin-bottom: 6px;
+  }
+  .uni-detail-header .coords {
+    font-size: 11px; color: rgba(255,255,255,0.4); font-family: monospace;
+    position: relative; z-index: 1; margin-top: 8px;
+  }
+  .uni-detail-body { padding: 32px 40px; }
+  .detail-section { margin-bottom: 28px; }
+  .detail-section h3 {
+    font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.5px; color: var(--green);
+    margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid rgba(0,168,107,0.1);
+  }
+  .tags-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: default; }
+  .tag-program { background: rgba(0,168,107,0.08); color: var(--green-dark); border: 1px solid rgba(0,168,107,0.2); }
+  .tag-dept { background: rgba(244,166,42,0.08); color: #b07000; border: 1px solid rgba(244,166,42,0.2); }
+  .map-embed {
+    width: 100%; height: 200px; border-radius: 12px; overflow: hidden;
+    border: 2px solid rgba(0,168,107,0.15); background: #e8f4f0;
+  }
+  .map-embed iframe { width: 100%; height: 100%; border: none; }
+  .detail-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+  .meta-card { background: var(--panel-bg); border-radius: 10px; padding: 14px 16px; }
+  .meta-card .meta-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--gray); font-weight: 600; margin-bottom: 4px; }
+  .meta-card .meta-value { font-size: 14px; font-weight: 600; color: var(--navy); }
+
+  /* ── HOW IT WORKS ── */
+  #how-it-works { background: var(--navy); }
+  #how-it-works .section-title { color: #fff; }
+  #how-it-works .section-sub { color: rgba(255,255,255,0.5); }
+  #how-it-works .section-tag { background: rgba(0,168,107,0.2); }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .step-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px; padding: 32px 28px; position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .step-card:hover { border-color: rgba(0,168,107,0.4); transform: translateY(-4px); }
+  .step-num { font-family: 'Syne', sans-serif; font-size: 72px; font-weight: 800; color: rgba(255,255,255,0.04); position: absolute; top: 10px; right: 16px; line-height: 1; }
+  .step-icon { width: 52px; height: 52px; background: rgba(0,168,107,0.15); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 24px; }
+  .step-card h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+  .step-card p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+  /* ── FEATURES ── */
+  #features { background: var(--cream); }
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .feature-card {
+    background: var(--white); border-radius: 16px; padding: 32px;
+    border: 1px solid rgba(0,168,107,0.08); transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .feature-card:hover { box-shadow: 0 16px 48px rgba(0,168,107,0.12); transform: translateY(-4px); }
+  .feature-icon { width: 56px; height: 56px; background: linear-gradient(135deg, var(--green), var(--green-dark)); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 20px; }
+  .feature-card h3 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .feature-card p { font-size: 14px; color: var(--gray); line-height: 1.7; }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 60%, #00c980 100%);
+    padding: 80px 48px; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-band::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .cta-band h2 { font-family: 'Syne', sans-serif; font-size: clamp(28px, 4vw, 48px); font-weight: 800; color: #fff; margin-bottom: 16px; position: relative; letter-spacing: -1px; }
+  .cta-band p { font-size: 18px; color: rgba(255,255,255,0.8); margin-bottom: 36px; position: relative; }
+  .cta-band .btn-white {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 36px; background: #fff; color: var(--green-dark);
+    font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700;
+    border-radius: 12px; text-decoration: none; transition: all 0.25s; position: relative;
+  }
+  .cta-band .btn-white:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.2); }
+
+  /* ── FOOTER ── */
+  footer { background: #08151f; padding: 64px 48px 32px; color: rgba(255,255,255,0.5); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 32px; }
+  .footer-brand .logo-text { font-size: 20px; }
+  .footer-brand p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.4); margin-top: 16px; max-width: 280px; }
+  .footer-socials { display: flex; gap: 10px; margin-top: 20px; }
+  .social-btn {
+    width: 36px; height: 36px; background: rgba(255,255,255,0.06); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5); text-decoration: none; font-size: 14px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .social-btn:hover { background: var(--green); color: #fff; }
+  .footer-col h4 { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--amber); margin-bottom: 18px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul a { font-size: 14px; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--green-light); }
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; font-size: 13px; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom a { color: var(--green-light); text-decoration: none; }
+
+  /* ── SEARCH BAR ── */
+  .search-wrap { display: flex; gap: 12px; margin-bottom: 32px; max-width: 600px; }
+  .search-input {
+    flex: 1; padding: 14px 20px; border-radius: 12px;
+    border: 2px solid rgba(0,168,107,0.2); background: var(--white);
+    font-family: 'DM Sans', sans-serif; font-size: 15px; color: var(--navy);
+    outline: none; transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--green); }
+  .search-btn {
+    padding: 14px 24px; background: var(--green); color: #fff;
+    border: none; cursor: pointer; border-radius: 12px;
+    font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; transition: background 0.2s;
+  }
+  .search-btn:hover { background: var(--green-dark); }
+
+  /* Scrollbar */
+  .uni-list::-webkit-scrollbar, .uni-detail::-webkit-scrollbar { width: 4px; }
+  .uni-list::-webkit-scrollbar-track { background: transparent; }
+  .uni-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+  .uni-detail::-webkit-scrollbar-track { background: transparent; }
+  .uni-detail::-webkit-scrollbar-thumb { background: rgba(0,168,107,0.2); border-radius: 2px; }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { gap: 0; }
+    .nav-item > a { padding: 10px 10px; font-size: 12px; }
+    section { padding: 64px 20px; }
+    .hero-content { padding: 60px 20px; }
+    .uni-layout { grid-template-columns: 1fr; }
+    .uni-list { max-height: 260px; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 24px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .detail-meta { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-icon">LYFwEE</div>
+    <span class="logo-text">LYF<span>w</span>EE</span>
+  </a>
+  <ul class="nav-links">
+    <li class="nav-item"><a href="universities.html">Universities</a></li>
+    <li class="nav-item"><a href="programs.html">Programs</a></li>
+    <li class="nav-item"><a href="explore.html">Explore</a></li>
+    <li class="nav-item"><a href="resources.html">Resources</a></li>
+    <li class="nav-item"><a href="about.html">About</a></li>
+    <li class="nav-item"><a href="#universities" class="nav-cta">Explore Map →</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <svg class="africa-outline" viewBox="0 0 400 500" fill="currentColor" color="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M190 20 C160 18 140 30 130 50 C115 75 110 95 100 110 C85 130 70 135 65 155 C55 185 60 205 55 225 C45 255 30 270 25 300 C15 340 25 375 40 400 C60 430 90 450 120 465 C150 480 175 490 200 492 C225 490 250 480 275 465 C305 450 330 430 345 400 C365 370 370 340 365 305 C358 270 340 250 335 220 C328 185 335 160 325 135 C312 105 295 95 285 75 C275 55 270 35 250 25 C235 18 210 22 190 20Z"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Africa's University Navigator</div>
+    <h1 class="hero-main-title">
+      <span>Locate</span><br>
+      <span class="line-accent">Your Future</span><br>
+      <span class="line-highlight">with</span>
+    </h1>
+    <div class="hero-subtitle-band">
+      <span><em>Elizabeth</em> and <em>Eugene</em></span>
+    </div>
+    <p>LYFwEE gives students precise locations, programs, and departments for major universities across Africa — all in one intelligent platform.</p>
+    <div class="hero-actions">
+      <a href="#universities" class="btn-primary">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Explore Universities
+      </a>
+      <a href="#how-it-works" class="btn-secondary">How it works <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">54</div><div class="stat-label">Countries Covered</div></div>
+      <div class="stat-item"><div class="stat-num">200+</div><div class="stat-label">Universities Listed</div></div>
+      <div class="stat-item"><div class="stat-num">1,400+</div><div class="stat-label">Programs Indexed</div></div>
+      <div class="stat-item"><div class="stat-num">Free</div><div class="stat-label">Always Free</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ UNIVERSITIES PANEL ══════════ -->
+<section id="universities">
+  <div class="section-tag">University Directory</div>
+  <h2 class="section-title">Precise Locations & Full Details</h2>
+  <p class="section-sub">Select a university from the list to view its exact GPS coordinates, programs, departments, and campus information.</p>
+  <div class="search-wrap">
+    <input class="search-input" type="text" placeholder="Search by university name, country, or program…" id="uniSearch" onkeyup="filterUnis()">
+    <button class="search-btn">Search</button>
+  </div>
+  <div class="uni-layout">
+    <div class="uni-list" id="uniList">
+      <div class="uni-list-header">🌍 African Universities</div>
+    </div>
+    <div class="uni-detail" id="uniDetail">
+      <div style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:12px;padding:40px;text-align:center;color:var(--gray);">
+        <svg width="56" height="56" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2" opacity="0.3"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <p style="font-size:15px;">← Select a university to view details</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ HOW IT WORKS ══════════ -->
+<section id="how-it-works">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-tag">Process</div>
+    <h2 class="section-title" style="color:#fff;">How LYFwEE Works</h2>
+    <p class="section-sub">From search to decision in three simple steps.</p>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">01</div><div class="step-icon">🔍</div><h3>Search & Discover</h3><p>Type a country, city, or program and instantly discover matching universities across all 54 African nations.</p></div>
+      <div class="step-card"><div class="step-num">02</div><div class="step-icon">📍</div><h3>Pin the Location</h3><p>Get the precise GPS coordinates, full campus address, and an interactive map for every institution.</p></div>
+      <div class="step-card"><div class="step-num">03</div><div class="step-icon">📚</div><h3>Browse Programs</h3><p>Dive into every faculty, department, undergraduate, postgraduate, and PhD program offered at each campus.</p></div>
+      <div class="step-card"><div class="step-num">04</div><div class="step-icon">🎓</div><h3>Apply with Confidence</h3><p>Use saved profiles, compare campuses side by side, and export information to prepare your application.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FEATURES ══════════ -->
+<section id="features">
+  <div class="section-tag">Why LYFwEE</div>
+  <h2 class="section-title">Everything a Student Needs</h2>
+  <p class="section-sub">Built specifically for African students and those seeking education across the continent.</p>
+  <div class="features-grid">
+    <div class="feature-card"><div class="feature-icon">🗺️</div><h3>Precise GPS Coordinates</h3><p>Every university comes with exact latitude/longitude coordinates and a direct link to Google Maps so you can navigate from anywhere.</p></div>
+    <div class="feature-card"><div class="feature-icon">🏛️</div><h3>Department Directory</h3><p>Browse faculties and individual departments within each university, complete with program listings and entry requirements.</p></div>
+    <div class="feature-card"><div class="feature-icon">📊</div><h3>Compare Side-by-Side</h3><p>Select up to three universities and compare them on rankings, programs, tuition, and campus facilities in one view.</p></div>
+    <div class="feature-card"><div class="feature-icon">🔔</div><h3>Admission Alerts</h3><p>Set alerts for application deadlines, scholarship openings, and new program additions at your shortlisted universities.</p></div>
+    <div class="feature-card"><div class="feature-icon">💰</div><h3>Scholarship Finder</h3><p>Discover scholarships offered by each institution and filter by program level, nationality, and field of study.</p></div>
+    <div class="feature-card"><div class="feature-icon">📱</div><h3>Mobile-First Design</h3><p>Access the full platform on any device. Our responsive design ensures a seamless experience whether on phone or desktop.</p></div>
+  </div>
+</section>
+
+<!-- ══════════ CTA BAND ══════════ -->
+<div class="cta-band">
+  <h2>Start Your African Academic Journey Today</h2>
+  <p>Join over 120,000 students already using LYFwEE to find their perfect university.</p>
+  <a href="#universities" class="btn-white">🌍 Explore the Map →</a>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon" style="width:40px;height:40px;font-size:11px;">LYFwEE</div>
+        <span class="logo-text" style="font-size:20px;">LYF<span>w</span>EE</span>
+      </div>
+      <p>Connecting African students with the universities and programs that will shape their futures. Accurate, free, and always up to date.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">𝕏</a><a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">in</a><a href="#" class="social-btn">▶</a><a href="#" class="social-btn">📸</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Platform</h4><ul>
+      <li><a href="universities.html">University Search</a></li>
+      <li><a href="universities.html">Campus Maps</a></li>
+      <li><a href="programs.html">Program Finder</a></li>
+      <li><a href="explore.html">Compare Schools</a></li>
+      <li><a href="resources.html">Scholarships</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Regions</h4><ul>
+      <li><a href="universities.html">West Africa</a></li>
+      <li><a href="universities.html">East Africa</a></li>
+      <li><a href="universities.html">Southern Africa</a></li>
+      <li><a href="universities.html">North Africa</a></li>
+      <li><a href="universities.html">Central Africa</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Company</h4><ul>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="about.html">Careers</a></li>
+      <li><a href="about.html">Blog</a></li>
+      <li><a href="about.html">Privacy Policy</a></li>
+      <li><a href="about.html">Terms of Use</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 LYFwEE. All rights reserved. Built with ❤️ for African students.</span>
+    <span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Cookies</a></span>
+  </div>
+</footer>
+
+<script>
+const universities = [
+  { id:'uol', name:'University of Lagos', country:'Nigeria', flag:'🇳🇬', region:'West Africa', founded:'1962', students:'~50,000', address:'University Road, Akoka, Yaba, Lagos 101017, Nigeria', lat:6.5158, lng:3.3898, programs:['BSc Computer Science','BSc Medicine & Surgery','LLB Law','BSc Engineering','BEd Education','BSc Accounting','MBA','MSc Data Science','PhD Mathematics','BSc Mass Communication'], departments:['Dept. of Computer Science','Dept. of Medicine','Faculty of Law','Dept. of Electrical Engineering','Dept. of Economics','Dept. of Mass Communication','Dept. of Biochemistry','Dept. of Architecture','Faculty of Arts','Dept. of Physics'] },
+  { id:'ug', name:'University of Ghana', country:'Ghana', flag:'🇬🇭', region:'West Africa', founded:'1948', students:'~38,000', address:'University of Ghana, Legon, Accra, Ghana', lat:5.6502, lng:-0.1869, programs:['BSc Computer Science','BA Political Science','BSc Nursing','LLB Law','BSc Agriculture','BA Sociology','MSc Environmental Science','MBA','PhD Economics','BSc Pharmacy'], departments:['Dept. of Computer Science','Dept. of Political Science','School of Nursing & Midwifery','Faculty of Law','Dept. of Agriculture','Dept. of Sociology','Dept. of Economics','Dept. of Chemistry','School of Medicine','Dept. of Psychology'] },
+  { id:'ucad', name:'Univ. Cheikh Anta Diop', country:'Senegal', flag:'🇸🇳', region:'West Africa', founded:'1957', students:'~85,000', address:'Université Cheikh Anta Diop, Dakar, Sénégal', lat:14.6973, lng:-17.4669, programs:['Médecine','Droit','Lettres & Sciences Humaines','Sciences & Techniques','Économie & Gestion','Architecture','Pharmacie','Sciences de l\'Éducation','Informatique','Sciences de la Santé'], departments:['Faculté de Médecine','Faculté de Droit','Faculté des Lettres','Faculté des Sciences','École Polytechnique','Institut des Sciences de l\'Environnement','Faculté des Sciences Économiques','Faculté des Sciences Juridiques','EBAD','FASTEF'] },
+  { id:'uon', name:'University of Nairobi', country:'Kenya', flag:'🇰🇪', region:'East Africa', founded:'1956', students:'~65,000', address:'University Way, Nairobi, Kenya', lat:-1.2792, lng:36.8168, programs:['BSc Computer Science','MBChB Medicine','LLB Law','BSc Civil Engineering','BSc Agriculture','BSc Finance','MSc Epidemiology','MBA','PhD Veterinary Medicine','BSc Pharmacy'], departments:['School of Computing & Informatics','School of Medicine','School of Law','Faculty of Engineering','Faculty of Agriculture','School of Business','Dept. of Veterinary Medicine','Dept. of Architecture','School of Education','Dept. of Chemistry'] },
+  { id:'uct', name:'University of Cape Town', country:'South Africa', flag:'🇿🇦', region:'Southern Africa', founded:'1829', students:'~28,000', address:'Private Bag X3, Rondebosch, Cape Town, 7701, South Africa', lat:-33.9581, lng:18.4612, programs:['BSc Computer Science','MBChB Medicine','BCom Accounting','BSc Actuarial Science','BA Fine Art','BSc Architecture','PhD Engineering','LLB Law','MSc Environmental Management','BSc Pharmacy'], departments:['Dept. of Computer Science','School of Medicine','Faculty of Commerce','Dept. of Mathematics','Dept. of Architecture','School of Law','Dept. of Environmental Studies','Faculty of Science','Faculty of Humanities','Dept. of Physics'] },
+  { id:'mak', name:'Makerere University', country:'Uganda', flag:'🇺🇬', region:'East Africa', founded:'1922', students:'~35,000', address:'Makerere Hill Rd, Kampala, Uganda', lat:0.3343, lng:32.5685, programs:['BSc Computer Science','MBChB Medicine','LLB Law','BSc Engineering','BA Social Sciences','BSc Agriculture','MSc Public Health','MBA','PhD Education','BSc Pharmacy'], departments:['School of Computing','School of Medicine','School of Law','College of Engineering','Dept. of Social Work','Dept. of Agriculture','School of Public Health','College of Humanities','School of Education','College of Business & Management Sciences'] },
+  { id:'cairo', name:'Cairo University', country:'Egypt', flag:'🇪🇬', region:'North Africa', founded:'1908', students:'~155,000', address:'Ahmed Lotfy El Sayed St., Giza Governorate 12613, Egypt', lat:30.0264, lng:31.2129, programs:['BSc Medicine','BSc Engineering','BSc Computer Science','LLB Law','BSc Pharmacy','BA Arts','MSc Dentistry','BSc Economics & Political Science','PhD Mathematics','BSc Agriculture'], departments:['Faculty of Medicine','Faculty of Engineering','Faculty of Computers & AI','Faculty of Law','Faculty of Pharmacy','Faculty of Arts','Faculty of Dentistry','Faculty of Economics & Political Science','Faculty of Science','Faculty of Agriculture'] },
+  { id:'uac', name:'Univ. of Abomey-Calavi', country:'Benin', flag:'🇧🇯', region:'West Africa', founded:'1970', students:'~40,000', address:'01 BP 526 Cotonou, Abomey-Calavi, Bénin', lat:6.4049, lng:2.3354, programs:['Médecine','Droit','Sciences & Techniques','Agronomie','Sciences Économiques','Lettres Arts & Langues','Sciences de la Santé','Informatique','Sciences de l\'Éducation','ENSA Ingénierie'], departments:['Faculté des Sciences de la Santé','Faculté de Droit','Faculté des Sciences et Techniques','Faculté des Sciences Agronomiques','Faculté des Sciences Économiques','Faculté des Lettres','EPAC','INE','ENSET','École Polytechnique d\'Abomey'] },
+  { id:'aau', name:'Addis Ababa University', country:'Ethiopia', flag:'🇪🇹', region:'East Africa', founded:'1950', students:'~50,000', address:'Sidist Kilo Campus, Addis Ababa, Ethiopia', lat:9.0466, lng:38.7632, programs:['BSc Medicine','BSc Engineering','LLB Law','BSc Computer Science','BA Social Science','BSc Pharmacy','MSc Public Health','MA African Studies','PhD Mathematics','BSc Agriculture'], departments:['School of Medicine','School of Engineering','School of Law','Dept. of Computer Science','College of Social Sciences','School of Pharmacy','School of Public Health','College of Natural Sciences','Dept. of African Languages','Faculty of Agriculture'] },
+  { id:'ub', name:'University of Buea', country:'Cameroon', flag:'🇨🇲', region:'Central Africa', founded:'1993', students:'~25,000', address:'University of Buea, P.O. Box 63, Buea, South West Region, Cameroon', lat:4.1527, lng:9.2660, programs:['BSc Computer Science','BSc Medicine & Surgery','LLB Law','BEng Civil Engineering','BSc Agriculture','BA Journalism & Mass Communication','MSc Environmental Science','MBA','PhD Biology','BSc Nursing'], departments:['Dept. of Computer Science','Faculty of Health Sciences','Faculty of Law & Political Science','Dept. of Civil Engineering','Dept. of Agriculture','Dept. of Journalism','Dept. of Biochemistry','Faculty of Science','Dept. of Languages & Linguistics','School of Education'] },
+  { id:'cuib', name:'Catholic Univ. Institute of Buea', country:'Cameroon', flag:'🇨🇲', region:'Central Africa', founded:'2007', students:'~5,000', address:'P.O. Box 563, Buea, South West Region, Cameroon', lat:4.1558, lng:9.2741, programs:['BSc Computer Science','BSc Accounting & Finance','LLB Law','BA Philosophy & Religious Studies','BSc Public Health','BA Communication Arts','MSc Business Administration','BSc Education','BSc Environmental Management','Diploma in Theology'], departments:['Dept. of Computer Science','Dept. of Accounting & Finance','Faculty of Law','Dept. of Philosophy & Religious Studies','Dept. of Public Health','Dept. of Communication Arts','School of Business Administration','Dept. of Education','Dept. of Environmental Science','Institute of Theology'] }
+];
+
+function renderList(data) {
+  const list = document.getElementById('uniList');
+  const header = list.querySelector('.uni-list-header');
+  list.querySelectorAll('.uni-item').forEach(e => e.remove());
+  data.forEach(uni => {
+    const item = document.createElement('div');
+    item.className = 'uni-item';
+    item.id = 'item-' + uni.id;
+    item.innerHTML = `<div class="uni-item-name">${uni.name}</div><div class="uni-item-country"><span class="flag">${uni.flag}</span> ${uni.country} · ${uni.region}</div>`;
+    item.onclick = () => selectUni(uni.id);
+    list.appendChild(item);
+  });
+}
+
+function selectUni(id) {
+  const uni = universities.find(u => u.id === id);
+  if (!uni) return;
+  document.querySelectorAll('.uni-item').forEach(el => el.classList.remove('active'));
+  const itemEl = document.getElementById('item-' + id);
+  if (itemEl) { itemEl.classList.add('active'); itemEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  const progTags = uni.programs.map(p => `<span class="tag tag-program">${p}</span>`).join('');
+  const deptTags = uni.departments.map(d => `<span class="tag tag-dept">${d}</span>`).join('');
+  const mapsLink = `https://www.google.com/maps/search/?api=1&query=${uni.lat},${uni.lng}`;
+  document.getElementById('uniDetail').innerHTML = `
+    <div class="uni-detail-header">
+      <h2>${uni.flag} ${uni.name}</h2>
+      <span class="location-tag">📍 ${uni.address}</span>
+      <div class="coords">🛰 Lat: ${uni.lat}°  ·  Lng: ${uni.lng}°</div>
+    </div>
+    <div class="uni-detail-body">
+      <div class="detail-meta">
+        <div class="meta-card"><div class="meta-label">Country</div><div class="meta-value">${uni.flag} ${uni.country}</div></div>
+        <div class="meta-card"><div class="meta-label">Founded</div><div class="meta-value">${uni.founded}</div></div>
+        <div class="meta-card"><div class="meta-label">Student Population</div><div class="meta-value">${uni.students}</div></div>
+        <div class="meta-card"><div class="meta-label">Region</div><div class="meta-value">${uni.region}</div></div>
+      </div>
+      <div class="detail-section"><h3>📍 Campus Location</h3>
+        <div class="map-embed"><iframe src="https://maps.google.com/maps?q=${uni.lat},${uni.lng}&z=15&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <p style="margin-top:10px;font-size:12px;color:var(--gray);">Coordinates: <strong>${uni.lat}, ${uni.lng}</strong> · <a href="${mapsLink}" target="_blank" style="color:var(--green);font-weight:600;">Open in Google Maps ↗</a></p>
+      </div>
+      <div class="detail-section"><h3>🎓 Programs Offered</h3><div class="tags-wrap">${progTags}</div></div>
+      <div class="detail-section"><h3>🏛️ Faculties & Departments</h3><div class="tags-wrap">${deptTags}</div></div>
+    </div>`;
+  if (window.innerWidth < 900) document.getElementById('uniDetail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function filterUnis() {
+  const q = document.getElementById('uniSearch').value.toLowerCase();
+  renderList(universities.filter(u => u.name.toLowerCase().includes(q) || u.country.toLowerCase().includes(q) || u.region.toLowerCase().includes(q) || u.programs.some(p => p.toLowerCase().includes(q))));
+}
+
+renderList(universities);
+</script>
+</body>
+</html>
